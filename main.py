@@ -19,7 +19,9 @@ LINE = (
 
 
 def main() -> None:
+    # Gate: one line, 1-160 characters, exactly one dollar figure.
     assert 1 <= len(LINE) <= 160, len(LINE)
+    assert LINE.count("$") == 1 and "\n" not in LINE
     os.makedirs("/output", exist_ok=True)
     with open("/output/entry.txt", "w", encoding="utf-8") as f:
         f.write(LINE)
